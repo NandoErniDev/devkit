@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DEVKIT — Developer utilities</title>
+    <meta
+      name="description"
+      content="32 small developer tools — text, encoding, data, dates, formatting and web references — in one fast, local-first workspace."
+    />
+    <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0d0e" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141414'/%3E%3Cpath d='M11 9.5h5.5a6.5 6.5 0 0 1 0 13H11z' fill='none' stroke='%23fbfbfa' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <script>
+      try {
+        var stored = JSON.parse(localStorage.getItem("devkit:theme") || '"system"');
+        var dark =
+          stored === "dark" ||
+          (stored === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch (e) {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
